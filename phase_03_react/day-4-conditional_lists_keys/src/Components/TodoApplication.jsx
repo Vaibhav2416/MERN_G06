@@ -1,7 +1,8 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 const TodoApplication = () => {
   const [task,setTask]=useState('')
+  const [count,setCount]=useState(0)
   // {task:Learn React,status:false}
   const [todos,setTodos]=useState([])
   const handleClick=()=>{
@@ -27,6 +28,9 @@ const TodoApplication = () => {
     )
     setTodos(updateTodos)
   }
+  
+  useEffect(()=>console.log("count",count) ,[count])
+  // Dependency Array
   return (
     <div className="todo-page">
         <style>{`
@@ -138,6 +142,10 @@ const TodoApplication = () => {
                     </div>
                 })
             }
+        </div>
+        <div>
+          <h1>Cunter:{count}</h1>
+          <button onClick={()=>setCount(count+1)}>Increment</button>
         </div>
     </div>
   )

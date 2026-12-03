@@ -1,0 +1,12 @@
+import React from 'react'
+
+const AboutPage = () => {
+  return (
+    <div>
+        <h2>This is About Page</h2>
+        <h3>You can see all details here...</h3>
+    </div>
+  )
+}
+
+export default AboutPage
